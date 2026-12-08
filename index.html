@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手帳活用コンサル／キャリアとお金の相談（オンライン・無料）</title>
+<meta name="description" content="手帳をただの予定表で終わらせないための活用コンサルと、キャリアとお金の相談（オンライン）を無料で行っています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F8FA;
+  --ink:#1B2A41;
+  --soft:#4A5A70;
+  --line:#D3DCE5;
+  --pen:#2457C5;
+  --mark:#FFE066;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:radial-gradient(var(--line) 1px,transparent 1.2px);
+  background-size:24px 24px;
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  line-height:1.9;
+  font-size:17px;
+}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.5;margin:0}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+section{padding:56px 0}
+h2{font-size:1.65rem;font-weight:800;margin-bottom:20px}
+p{margin:0 0 1em;max-width:34em}
+
+/* hero */
+.hero{padding:64px 0 48px}
+.hero h1{font-size:clamp(2rem,7vw,3.1rem);font-weight:800;letter-spacing:.02em}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.hero .lead{margin-top:22px;font-size:1.08rem;color:var(--soft)}
+.btn{
+  display:inline-block;background:var(--ink);color:var(--white);text-decoration:none;
+  font-weight:700;padding:15px 30px;border-radius:6px;margin-top:10px;
+  transition:background .15s;
+}
+.btn:hover{background:var(--pen)}
+.note{font-size:.9rem;color:var(--soft);margin-top:12px}
+
+/* planner sheet */
+.sheet{
+  background:var(--white);border:1px solid var(--line);border-radius:4px;
+  padding:22px 24px 14px 52px;margin-top:36px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);
+  box-shadow:0 1px 0 var(--line);
+}
+.sheet::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px solid #E7A3A3}
+.sheet h3{font-size:1.05rem;line-height:34px}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{line-height:34px;display:flex;gap:10px;align-items:baseline}
+.sheet li::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:2px;transform:translateY(2px)}
+.sheet li.done{color:var(--soft);text-decoration:line-through}
+.sheet li.done::before{background:var(--pen);border-color:var(--pen)}
+
+/* photo */
+.photo-band{padding:8px 0 24px}
+.photo{
+  margin:0;max-width:520px;background:var(--white);border:1px solid var(--line);
+  padding:10px;position:relative;transform:rotate(-1.2deg);box-shadow:0 1px 0 var(--line);
+}
+.photo::before{
+  content:"";position:absolute;top:-12px;left:50%;width:92px;height:24px;margin-left:-46px;
+  background:rgba(255,224,102,.8);transform:rotate(2deg);
+}
+.photo img{display:block;width:100%;height:auto}
+
+/* troubles */
+.troubles{list-style:none;padding:0;margin:0}
+.troubles li{
+  background:var(--white);border:1px solid var(--line);border-left:5px solid var(--mark);
+  padding:16px 20px;margin-bottom:12px;border-radius:4px;
+}
+
+/* services */
+.service{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px 26px;margin-bottom:20px}
+.service h3{font-size:1.3rem;margin-bottom:10px}
+.service .limit{font-size:.88rem;font-weight:700;color:var(--soft);margin:-4px 0 14px}
+.service ul{margin:0;padding-left:1.2em}
+.service li{margin-bottom:4px}
+.tag{display:inline-block;background:var(--mark);font-weight:700;font-size:.85rem;padding:0 10px;border-radius:3px;margin-bottom:10px}
+
+/* flow */
+.flow{list-style:none;padding:0;margin:0;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:0 0 26px 54px}
+.flow li::before{
+  content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+  background:var(--ink);color:var(--white);display:grid;place-items:center;font-weight:700;
+}
+.flow li::after{content:"";position:absolute;left:17px;top:40px;bottom:6px;border-left:2px dotted var(--soft)}
+.flow li:last-child::after{display:none}
+.flow strong{display:block;font-family:"Shippori Mincho",serif;font-size:1.1rem}
+
+/* faq */
+details{background:var(--white);border:1px solid var(--line);border-radius:4px;margin-bottom:10px;padding:14px 20px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0}
+
+.ph{display:inline-block}
+
+/* profile */
+.profile{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px 26px}
+.profile .role{margin:0;font-size:.9rem;color:var(--soft)}
+.profile .pname{font-size:1.5rem;font-weight:800;margin:2px 0 18px}
+.profile h4{font-size:1rem;margin:22px 0 8px;padding-left:10px;border-left:5px solid var(--mark)}
+.profile ul{margin:0;padding-left:1.2em}
+.profile li{margin-bottom:2px}
+
+/* apply */
+.apply{text-align:center;background:var(--ink);color:var(--white);border-radius:8px;padding:48px 24px;margin:20px 0 56px}
+.apply h2{margin-bottom:12px}
+.apply p{margin-left:auto;margin-right:auto;color:#CBD6E4}
+.apply .btn{background:var(--mark);color:var(--ink);font-size:1.1rem}
+.apply .btn:hover{background:var(--white)}
+
+footer{padding:24px 0 48px;color:var(--soft);font-size:.88rem;text-align:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:480px){body{font-size:16px}.sheet{padding-left:46px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>手帳が、ただの<span>予定表</span>で終わっていませんか？</h1>
+    <p class="lead">手帳活用コンサルと、キャリアとお金の相談（オンライン）を無料で行っています。</p>
+    <a class="btn" href="https://ws.formzu.net/dist/S41501797/" target="_blank" rel="noopener">無料で相談を申し込む</a>
+    <p class="note">相談はオンライン（Zoom）で行います。</p>
+
+    <div class="sheet" aria-hidden="true">
+      <h3>今週の手帳</h3>
+      <ul>
+        <li class="done">予定を書き込む</li>
+        <li>「なぜやるか」を一行添える</li>
+        <li>金曜に一週間をふり返る</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 手帳の写真：index.html と同じ場所に notebook.jpg という名前で置くと表示されます -->
+  <section class="photo-band">
+    <div class="wrap">
+      <figure class="photo">
+        <img src="notebook.jpg" alt="手帳を書いている様子" loading="lazy" onerror="this.closest('section').style.display='none'">
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>こんなお悩みはありませんか？</h2>
+      <ul class="troubles">
+        <li>手帳を使いたいけれど、何をどう使えばいいかわからない。</li>
+        <li>手帳を使っているのに、なかなか成果につながらない。</li>
+        <li>ただのスケジュール管理から抜け出して、一歩進んだ使い方をしたい。</li>
+      </ul>
+      <p style="margin-top:20px">手帳の使い方は、人によって合う形がちがいます。あなたの毎日や目標に合わせて、具体的な活用方法を一緒に考えます。</p>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="wrap">
+      <h2>相談できること</h2>
+
+      <div class="service">
+        <span class="tag">無料</span>
+        <h3>手帳活用コンサル</h3>
+        <p class="limit">60分/回：お一人様3回まで</p>
+        <p>いまの手帳の使い方を見直し、成果につながる使い方を具体的に提案します。</p>
+        <ul>
+          <li>手帳の選び方、書き方の基本</li>
+          <li>目標や日々の行動を手帳に落とし込む方法</li>
+          <li>続けやすい、ふり返りの仕組みづくり</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <span class="tag">無料</span>
+        <h3>キャリアとお金の相談</h3>
+        <p class="limit">60分/回：お一人様3回まで</p>
+        <p>これからの働き方や、お金とのつきあい方について、整理しながらお話しします。</p>
+        <ul>
+          <li>仕事や将来について、考えを整理したい</li>
+          <li>お金の見通しを、手帳に書き出して見える化したい</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <h2>ご利用の流れ</h2>
+      <ol class="flow">
+        <li><strong>フォームから申し込む</strong>お名前、ご連絡先、相談したい内容を入力します。</li>
+        <li><strong>日程を決める</strong>折り返しのご連絡で、お互いに都合のよい日時を決めます。</li>
+        <li><strong>オンラインで相談する</strong>Zoomで、お話をうかがいながら一緒に考えます。</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>よくある質問</h2>
+      <details>
+        <summary>手帳を持っていなくても相談できますか？</summary>
+        <p>はい、大丈夫です。これから手帳を使いたい方のご相談も歓迎しています。</p>
+      </details>
+      <details>
+        <summary>どんな機器が必要ですか？</summary>
+        <p>スマートフォンかパソコンと、インターネット環境があれば参加できます。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="profile">
+    <div class="wrap">
+      <h2>相談を担当する人</h2>
+      <div class="profile">
+        <p class="role"><span class="ph">幸せの土台づくりをする</span><span class="ph">手帳活用コンサルタント</span></p>
+        <h3 class="pname">すずきしまお</h3>
+
+        <h4>自己紹介</h4>
+        <p>本業は地方公務員。55歳男性です。<br>どちらかというと女子力高めです^^</p>
+        <p>手帳を使い続けて30年以上経ちました。<br>スケジュール管理の手帳術から、自分の人生を生きるための手帳術まで、様々な使い方を研究してきました。</p>
+        <p>人それぞれ、いろいろな立場やフェーズがあります。<br>状況に応じた相談をお受けいたします。</p>
+
+        <h4>私のミッション</h4>
+        <ul>
+          <li>手帳を使って心を豊かにし、誰もが幸せな生き方ができる事を世界に伝える。</li>
+          <li>誰もが喜びを感じながら、他者へ価値を提供し、働くことができるようサポートする。</li>
+          <li>お金の不安を取り除き、生活の基盤づくりをする。</li>
+        </ul>
+
+        <h4>保有資格等</h4>
+        <ul>
+          <li>心理カウンセラー</li>
+          <li>キャリアカウンセラー</li>
+          <li>FP（ファイナンシャルプランナー）3級</li>
+          <li>ライフコーチングマスターコース修了</li>
+          <li>防火管理者（甲種）</li>
+          <li>食品衛生責任者</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="apply" id="apply">
+      <h2>まずは気軽にご相談ください</h2>
+      <p>申し込みは数分で終わります。相談内容は、ざっくりで大丈夫です。</p>
+      <a class="btn" href="https://ws.formzu.net/dist/S41501797/" target="_blank" rel="noopener">無料で相談を申し込む</a>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="y">2026</span> <span class="ph">幸せの土台づくりをする</span><span class="ph">手帳活用コンサルタント</span>　<span class="ph">すずきしまお</span></div>
+</footer>
+
+<script>
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
